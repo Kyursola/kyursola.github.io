@@ -72,9 +72,13 @@
   h2::after, details.big > summary::after { transform: scaleX(-1); }
 
   /* the kit's box: dark, with a thin line 3px inside its edge */
-  .lang, .presets button, .btn, .file, .range, .switch, .shops input, input[type=text], input[type=number], select {
+  .git, .lang, .presets button, .btn, .file, .range, .switch, .shops input, input[type=text], input[type=number], select {
     border: 3px solid transparent; border-radius: 5px; background: var(--scrim) border-box; box-shadow: inset 0 0 0 1px var(--line); }
 
+  .top { display: flex; flex: none; gap: 8px; }
+  .git { display: flex; align-items: center; gap: 8px; padding: 3px 14px; color: var(--tan); font-weight: 500; font-size: 15px; text-decoration: none; }
+  .git:hover { color: #fff; box-shadow: inset 0 0 0 1px rgba(226, 222, 211, .7); }
+  .git svg { width: 18px; height: 18px; fill: currentColor; }
   .lang { display: flex; flex: none; padding: 3px; }
   .lang button { border: 0; border-radius: 2px; background: none; color: var(--soft); font: 500 15px var(--text); padding: 6px 14px; cursor: pointer; }
   .lang button:hover { color: var(--tan); }
@@ -230,8 +234,11 @@
 <div class="page">
   <header>
     <div><h1 id="title"></h1><p id="intro"></p></div>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="fr" lang="fr">Français</button>
+    <div class="top">
+      <a class="git" href="https://github.com/Kyursola/ZeldaBotWArchipelago"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="fr" lang="fr">Français</button>
+      </div>
     </div>
   </header>
   <div class="cols">
@@ -435,7 +442,7 @@ const TEXT = {
     next: [["Put the file in ", "C:\\ProgramData\\Archipelago\\Players", ", or send it to whoever hosts the game."],
            ["To generate, run ", "ArchipelagoGenerate.exe", ". It needs the mod's botwsw.apworld."],
            ["In the game, press ", "F1", " and open Archipelago to connect. DeathLink is there too."]],
-    file: {made: "Made with docs/generateur-yaml.html",
+    file: {made: "Made with https://kyursola.github.io",
            name: "Your slot name: type it in the game to connect", always: n => `Always included: ${n}, such as the shrines`},
   },
   fr: {
@@ -518,7 +525,7 @@ const TEXT = {
     next: [["Mets le fichier dans ", "C:\\ProgramData\\Archipelago\\Players", ", ou envoie-le à la personne qui héberge la partie."],
            ["Pour générer, lance ", "ArchipelagoGenerate.exe", ". Il lui faut le fichier botwsw.apworld du mod."],
            ["Dans le jeu, appuie sur ", "F1", " et ouvre Archipelago pour te connecter. DeathLink s'y règle aussi."]],
-    file: {made: "Fait avec docs/generateur-yaml.html",
+    file: {made: "Fait avec https://kyursola.github.io",
            name: "Ton nom de slot : à taper dans le jeu pour te connecter", always: n => `Toujours inclus : ${n}, dont les sanctuaires`},
   },
 };
